@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YouthHub 🛸 | Connect • Learn • Create</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{--header-h:72px;}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;scroll-behavior:smooth;}
+body{background:#ffffff;color:#333;overflow-x:hidden;transition:.3s;}
+body.dark{background:#171a21;color:#e8ecf3;}
+
+/* Scroll Bar */
+::-webkit-scrollbar{width:10px;}
+::-webkit-scrollbar-track{background:#edfdfd;}
+::-webkit-scrollbar-thumb{background:linear-gradient(#00b4d8,#0077b6);border-radius:20px;}
+body.dark ::-webkit-scrollbar-track{background:#252a34;}
+
+/* HEADER */
+header{position:fixed;top:0;left:0;width:100%;z-index:1000;background:linear-gradient(90deg,#00c6c6,#0077ff);box-shadow:0 5px 20px rgba(0,0,0,.15);}
+nav{max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:14px 30px;flex-wrap:wrap;gap:12px;}
+.logo{font-size:28px;font-weight:700;color:white;letter-spacing:1px;white-space:nowrap;}
+.logo span{color:#bffcff;}
+nav ul{display:flex;list-style:none;gap:22px;flex-wrap:wrap;justify-content:center;}
+nav ul li a{text-decoration:none;color:white;font-weight:500;transition:.35s;}
+nav ul li a:hover{color:#ffe66d;}
+nav button{padding:10px 18px;border:none;cursor:pointer;border-radius:25px;font-weight:700;background:white;color:#0077b6;flex-shrink:0;}
+
+/* App content area — clears fixed header */
+#app{padding-top:var(--header-h);min-height:50vh;}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;margin-top:var(--header-h);min-height:calc(100vh - var(--header-h));background:linear-gradient(rgba(255,255,255,.86),rgba(255,255,255,.92)),url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=80");background-size:cover;background-position:center;display:flex;justify-content:center;align-items:center;text-align:center;padding:40px 20px;}
+body.dark .hero{background:linear-gradient(rgba(23,26,33,.86),rgba(23,26,33,.92)),url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=80");background-size:cover;background-position:center;}
+.hero-content{max-width:850px;animation:fadeUp 1.3s ease;position:relative;z-index:2;}
+.hero h1{font-size:clamp(32px,6vw,65px);background:linear-gradient(90deg,#00b4d8,#0077b6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:15px;}
+.hero p{font-size:clamp(16px,2.5vw,22px);line-height:1.8;margin-bottom:35px;color:#555;}
+body.dark .hero p{color:#cfd6e3;}
+.hero-btn{display:inline-block;padding:18px 42px;text-decoration:none;background:linear-gradient(90deg,#00b4d8,#0077b6);color:white;border-radius:40px;font-size:20px;font-weight:600;transition:.4s;box-shadow:0 8px 20px rgba(0,180,216,.35);}
+.hero-btn:hover{transform:translateY(-6px);box-shadow:0 15px 35px rgba(0,180,216,.5);}
+.floating{position:absolute;font-size:34px;animation:float 6s infinite ease-in-out;opacity:.25;pointer-events:none;z-index:1;}
+.one{top:18%;left:8%;}.two{top:30%;right:10%;animation-delay:2s;}.three{bottom:20%;left:18%;animation-delay:1s;}.four{bottom:15%;right:18%;animation-delay:3s;}
+
+section{padding:90px 9%;}
+.section-title{text-align:center;font-size:clamp(28px,4vw,42px);color:#0077b6;margin-bottom:15px;}
+body.dark .section-title{color:#4dc8e8;}
+.section-sub{text-align:center;color:#666;margin-bottom:55px;font-size:18px;}
+body.dark .section-sub{color:#b8c4d6;}
+
+/* Feature Cards */
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:30px;}
+.card{background:rgba(255,255,255,.72);backdrop-filter:blur(12px);border-radius:25px;padding:35px;box-shadow:0 15px 30px rgba(0,0,0,.08);transition:.4s;border:1px solid rgba(0,180,216,.18);text-align:center;}
+body.dark .card{background:#252a34;border-color:rgba(0,180,216,.3);}
+.card:hover{transform:translateY(-12px);}
+.card .icon{font-size:55px;margin-bottom:18px;}
+.card h3{color:#0077b6;margin-bottom:15px;}
+body.dark .card h3{color:#4dc8e8;}
+body.dark .card p{color:#c5ced9;}
+
+/* Landing Stats */
+.stats{background:linear-gradient(90deg,#00b4d8,#0077b6);color:white;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));text-align:center;gap:25px;padding:70px 9%;}
+.stat h2{font-size:52px;}
+.stat p{margin-top:12px;font-size:18px;}
+
+/* Community dashboard stat cards (separate from landing stats) */
+.community-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px;padding:20px 7% 10px;max-width:1400px;margin:0 auto;}
+.community-stats .stat-card{background:white;padding:22px 16px;border-radius:12px;text-align:center;box-shadow:0 5px 18px rgba(42,52,70,.12);border:1px solid rgba(0,180,216,.15);}
+body.dark .community-stats .stat-card{background:#252a34;border-color:#3c4554;}
+.community-stats .stat-card h2{font-size:36px;color:#0077b6;margin-bottom:6px;}
+body.dark .community-stats .stat-card h2{color:#4dc8e8;}
+.community-stats .stat-card p{color:#536174;font-size:15px;}
+body.dark .community-stats .stat-card p{color:#b8c4d6;}
+
+/* Dashboard */
+.dashboard{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:15px 7% 50px;max-width:1400px;margin:auto;}
+.wide{grid-column:1 / -1;}
+.form-box{background:white;padding:22px;border-radius:12px;box-shadow:0 5px 18px rgba(42,52,70,.12);overflow:hidden;}
+body.dark .form-box{background:#252a34;}
+.form-box h2{margin-bottom:14px;color:#0077b6;}
+body.dark .form-box h2{color:#4dc8e8;}
+.form-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;align-items:center;}
+.form-row h2{margin-bottom:0;}
+.form-row input[type="text"],.form-row select{flex:1;min-width:140px;}
+input,select,textarea{padding:11px;border:1px solid #ccd5e3;border-radius:6px;outline:none;font-size:15px;background:white;min-width:0;font-family:'Poppins',sans-serif;}
+body.dark input,body.dark select,body.dark textarea{background:#171a21;color:#e8ecf3;border-color:#3c4554;}
+textarea{width:100%;min-height:75px;resize:vertical;display:block;}
+button{padding:10px 15px;border:none;cursor:pointer;border-radius:6px;font-weight:700;background:#1769e0;color:white;transition:.2s;font-family:'Poppins',sans-serif;}
+button:hover{transform:translateY(-2px);box-shadow:0 5px 12px rgba(0,0,0,.18);}
+.secondary-btn{background:#eef4ff;color:#1769e0;}
+body.dark .secondary-btn{background:#2a3344;color:#7eb8ff;}
+.saved{background:#137a3f!important;color:white!important;}
+.connected{background:#23a455!important;color:white!important;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;}
+.event,.friend,.challenge,.notice{background:white;padding:18px;border-radius:8px;box-shadow:0 5px 18px rgba(42,52,70,.12);animation:pop .35s;}
+body.dark .event,body.dark .friend,body.dark .challenge,body.dark .notice{background:#252a34;}
+.event h3,.friend h3,.challenge h3{color:#18202f;}
+body.dark .event h3,body.dark .friend h3,body.dark .challenge h3{color:#e8ecf3;}
+.tag{display:inline-block;padding:5px 9px;border-radius:20px;background:#e8f1ff;color:#1769e0;font-size:13px;font-weight:700;margin-top:10px;}
+.green-tag{background:#e8f7ef;color:#137a3f;}
+.orange-tag{background:#fff1df;color:#a25005;}
+.actions{margin-top:15px;display:flex;gap:8px;flex-wrap:wrap;}
+.muted{color:#536174;line-height:1.5;}
+body.dark .muted{color:#b8c4d6;}
+.empty{text-align:center;padding:20px;color:#6b7482;width:100%;}
+body.dark .empty{color:#9aa5b5;}
+
+/* Community Chat */
+.chat-box{height:300px;overflow-y:auto;background:#f0f4f8;padding:15px;border-radius:8px;margin-bottom:10px;display:flex;flex-direction:column;}
+body.dark .chat-box{background:#303846;}
+.chat-msg{padding:10px 14px;border-radius:15px;margin-bottom:8px;max-width:85%;word-wrap:break-word;overflow-wrap:break-word;}
+.my-msg{background:#1769e0;color:white;margin-left:auto;text-align:right;}
+.other-msg{background:#eef4ff;color:#18202f;}
+body.dark .other-msg{background:#3a4250;color:white;}
+#communityChatInput{flex:1;min-width:0;}
+
+/* Skill Pages */
+.page{padding:30px 20px 60px;text-align:center;min-height:calc(100vh - var(--header-h));}
+.grid-skills{display:flex;justify-content:center;gap:25px;flex-wrap:wrap;}
+.skill-card{background:white;padding:40px;border-radius:20px;width:260px;max-width:100%;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,0.1);transition:0.3s;}
+body.dark .skill-card{background:#252a34;}
+body.dark .skill-card h3,body.dark .skill-card p{color:#e8ecf3;}
+.skill-card:hover{transform:translateY(-10px);}
+.detail{padding:30px 20px 60px;max-width:900px;margin:auto;text-align:center;}
+body.dark .detail p{color:#c5ced9;}
+.btn{padding:16px 35px;background:linear-gradient(90deg,#00b4d8,#0077b6);color:white;border:none;border-radius:30px;font-weight:600;cursor:pointer;margin:10px;font-size:17px;}
+.lesson-btn{display:block;width:100%;max-width:700px;margin:15px auto;padding:20px;background:white;border:2px solid #00b4d8;border-radius:15px;text-align:left;font-size:18px;cursor:pointer;transition:0.3s;font-weight:500;color:#18202f;}
+body.dark .lesson-btn{background:#252a34;color:#e8ecf3;}
+.lesson-btn:hover{background:#00b4d8;color:white;}
+.lesson{padding:30px 20px 60px;max-width:900px;margin:auto;line-height:1.8;}
+.lesson h1{color:#0077b6;font-size:clamp(24px,4vw,35px);}
+body.dark .lesson h1,body.dark .lesson h3{color:#4dc8e8;}
+.lesson h3{color:#0077b6;margin-top:25px;}
+body.dark .lesson p{color:#c5ced9;}
+.doubt-box{background:#e0f7fa;padding:30px;border-radius:15px;margin-top:40px;text-align:left;}
+body.dark .doubt-box{background:#303846;}
+.back{padding:15px 35px;background:#555;color:white;border:none;border-radius:30px;margin-top:20px;cursor:pointer;font-size:16px;display:inline-block;}
+.dashboard > .back{grid-column:1 / -1;justify-self:center;}
+
+footer{background:#06253b;color:white;padding:50px 9%;margin-top:auto;}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px;}
+.footer-grid h3{margin-bottom:15px;color:#6fe7ff;}
+.footer-bottom{margin-top:40px;padding-top:20px;text-align:center;border-top:1px solid rgba(255,255,255,.15);font-size:15px;}
+
+@keyframes float{0%{transform:translateY(0px);}50%{transform:translateY(-18px);}100%{transform:translateY(0px);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px);}to{opacity:1;transform:translateY(0);}}
+@keyframes pop{from{transform:scale(.92);opacity:0;}to{transform:scale(1);opacity:1;}}
+
+@media(max-width:900px){
+  :root{--header-h:130px;}
+  .hero h1{font-size:40px;}
+  .dashboard{grid-template-columns:1fr;}
+  nav{flex-direction:column;align-items:center;padding:12px 20px;}
+  nav ul{gap:14px;}
+  section{padding:60px 5%;}
+  .stats{padding:50px 5%;}
+  .community-stats{padding:15px 5% 5px;}
+  .dashboard{padding:10px 5% 40px;}
+  .floating{font-size:24px;opacity:.15;}
+  .form-row input[type="text"],.form-row select{min-width:100%;}
+}
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+<div class="logo">Youth<span>Hub</span> 🛸</div>
+<ul>
+<li><a href="#home" onclick="showLanding()">Home</a></li>
+<li><a href="#" onclick="showSkillsPage()">Learn</a></li>
+<li><a href="#" onclick="showCommunity()">Community</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+<button onclick="toggleTheme()">Theme</button>
+</nav>
+</header>
+
+<!-- LANDING PAGE -->
+<div id="landing">
+<section class="hero" id="home">
+<div class="floating one">🚀</div><div class="floating two">💡</div><div class="floating three">🌎</div><div class="floating four">🛸</div>
+<div class="hero-content">
+<h1>Welcome to YouthHub 🛸</h1>
+<p>India's youth-powered community where teenagers connect, learn new skills, build projects, discover opportunities, and grow together in a safe and inspiring environment.</p>
+<a href="#" id="gs" class="hero-btn">Get Started</a>
+</div>
+</section>
+
+<section id="features">
+<h2 class="section-title">Why Choose YouthHub?</h2>
+<p class="section-sub">More than just another social platform. A place built especially for teenagers.</p>
+<div class="features">
+<div class="card"><div class="icon">👥</div><h3>Communities</h3><p>Meet teenagers who share your interests and passions.</p></div>
+<div class="card"><div class="icon">📚</div><h3>Learn Skills</h3><p>Leadership, Communication, and more through engaging activities.</p></div>
+<div class="card"><div class="icon">💡</div><h3>Projects</h3><p>Collaborate on creative, academic and entrepreneurial projects.</p></div>
+<div class="card"><div class="icon">🚀</div><h3>Grow Together</h3><p>Participate in challenges and events that help you discover potential.</p></div>
+</div>
+</section>
+
+<section class="stats">
+<div class="stat"><h2>10+</h2><p>Communities</p></div>
+<div class="stat"><h2>1000+</h2><p>Future Members</p></div>
+<div class="stat"><h2>9+</h2><p>Skills to Explore</p></div>
+<div class="stat"><h2>∞</h2><p>Opportunities</p></div>
+</section>
+
+<section class="cta" id="contact" style="padding:100px 9%;text-align:center;background:linear-gradient(90deg,#00b4d8,#0077b6);color:white;">
+<h2>Ready to Begin Your Journey?</h2>
+<p>Join thousands of teenagers who are ready to connect, learn, create and grow together.</p>
+<a href="#" onclick="showCommunity()" style="display:inline-block;padding:18px 42px;background:white;color:#0077b6;text-decoration:none;font-weight:bold;border-radius:40px;">Join Community 🚀</a>
+</section>
+</div>
+
+<!-- DYNAMIC CONTENT AREA -->
+<div id="app"></div>
+
+<footer>
+<div class="footer-grid">
+<div><h3>🛸 YouthHub</h3><p>A youth-driven platform where teenagers connect, collaborate and build a brighter future together.</p></div>
+<div><h3>Quick Links</h3><ul style="list-style:none;line-height:2;"><li><a href="#" onclick="showLanding()" style="color:#ddd;text-decoration:none;">Home</a></li><li><a href="#" onclick="showSkillsPage()" style="color:#ddd;text-decoration:none;">Learn</a></li><li><a href="#" onclick="showCommunity()" style="color:#ddd;text-decoration:none;">Community</a></li></ul></div>
+<div><h3>Categories</h3><ul style="list-style:none;line-height:2;"><li>Leadership</li><li>Communication</li><li>Tech</li><li>Sports</li></ul></div>
+<div><h3>Our Motto</h3><p><b>Connect • Learn • Create • Grow</b></p></div>
+</div>
+<div class="footer-bottom">© 2026 YouthHub 🛸 | Project by <b>Soumya Agarwal</b></div>
+</footer>
+
+<script>
+// THEME
+function toggleTheme(){document.body.classList.toggle("dark");}
+
+// GLOBAL VARS
+let currentSkill = ""; let currentLesson = "";
+let totalLikes = 0; let saved = 0; let connectedFriends = 0;
+let communityChat = loadData("youthHubCommunityChat", []); // NEW
+
+// DATA - COMMUNITY
+const defaultEvents = [
+{name:"Coding Workshop", date:"15 July", category:"Tech", liked:false, saved:false },
+{name:"Hackathon", date:"25 July", category:"Tech", liked:false, saved:false },
+{name:"Football Meetup", date:"28 July", category:"Sports", liked:false, saved:false },
+{name:"Poster Design Jam", date:"2 August", category:"Art", liked:false, saved:false }
+];
+const defaultFriends = [
+{name:"Aarav", interest:"Coding", bio:"Frontend learner looking for a hackathon team.", connected:false },
+{name:"Meera", interest:"Design", bio:"Creates posters, UI screens and event branding.", connected:false },
+{name:"Kabir", interest:"Sports", bio:"Organizes weekend football and fitness sessions.", connected:false },
+{name:"Tanya", interest:"Volunteering", bio:"Wants teammates for social impact projects.", connected:false }
+];
+const defaultChallenges = [
+{ title:"Build a Portfolio", points:30, done:false },
+{ title:"Join One Event", points:20, done:false },
+{ title:"Help a New Student", points:25, done:false }
+];
+const defaultNotices = [
+{ text:"Library will host a career guidance session this Friday." },
+{ text:"Student club registrations are open this week." }
+];
+let events = loadData("youthHubEvents", defaultEvents);
+let friends = loadData("youthHubFriends", defaultFriends);
+let challenges = loadData("youthHubChallenges", defaultChallenges);
+let notices = loadData("youthHubNotices", defaultNotices);
+
+// DATA - LEARNING
+const lessonData = {
+  l1: {title: "L1: Master Emotional Intelligence (EQ)",intro: "Emotional intelligence is the operational foundation of leadership.",diagram: `<div class="lesson-diagram"><h3>EMOTIONAL INTELLIGENCE (EQ)</h3></div>`,content: `<h3>Regulate Internal Triggers</h3><p>Recognize physical signs of frustration before reacting. Pause 5 seconds before responding.</p>`},
+  l2: {title: "L2: Execute Strategic Communication",intro: "Aligns a team's daily execution with the organization's overarching vision.",content: `<h3>Articulate the Vision</h3><p>Anchor tasks to the "Why". Use SBI Model for feedback.</p>`},
+  l3: {title: "L3: Drive Decision-Making",intro: "Process incomplete data to make firm choices.",content: `<h3>Deconstruct Complex Problems</h3><p>Break into parts. Challenge assumptions.</p>`},
+  l4: {title: "L4: Foster Adaptability",intro: "Navigate unfamiliar situations.",content: `<h3>Normalize Intelligent Failure</h3><p>Reward calculated risk-taking.</p>`},
+  l5: {title: "L5: Enforce Integrity",intro: "When actions align with words.",content: `<h3>Model Expected Standards</h3><p>Observe every policy.</p>`},
+  l6: {title: "L6: Empower Teams",intro: "Leadership capacity is measured by team output.",content: `<h3>Delegate for Growth</h3><p>Delegate outcomes, not steps.</p>`},
+  cl1: {title: "L1: Master Verbal & Vocal Delivery",intro: "How words are structured, paced, and tonally packaged.",diagram: `<div class="lesson-diagram"><h3>VERBAL & VOCAL DELIVERY</h3></div>`,content: `<h3>Deploy PREP:</h3><p>Point, Reason, Example, Point. Target 130-150 words per minute.</p>`},
+  cl2: {title: "L2: Strategic Active Listening",intro: "Decoding explicit data and implicit emotions.",content: `<h3>Mirror and Validate</h3><p>"So if I understand correctly..."</p>`},
+  cl3: {title: "L3: Non-Verbal Signals",intro: "Body language contradicts words.",content: `<h3>Project High-Authority Posture</h3><p>Open stance. No fidgeting.</p>`},
+  cl4: {title: "L4: Written Communication",intro: "Engineer text with precision.",content: `<h3>Subject lines:</h3><p>Use [ACTION REQUIRED - Due Friday]</p>`},
+  cl5: {title: "L5: Assertiveness & Conflict",intro: "Advocate firmly with respect.",content: `<h3>I Statements:</h3><p>"I notice a drop in output"</p>`},
+  cl6: {title: "L6: Adapt to Audiences",intro: "Alter communication based on who you address.",content: `<h3>Tailor Channels</h3><p>Upward: Macro outcomes. Downward: Step-by-step.</p>`}
+};
+const skillsData = {
+  leadership: {title: "👑 Leadership", desc: `Leadership is about taking responsibility and helping your team win.`},
+  communication: {title: "💬 Communication", desc: `Master how to speak, listen, write and connect.`}
+};
+
+// UTILS
+function loadData(key, fallback){const stored = localStorage.getItem(key);return stored? JSON.parse(stored) : fallback;}
+function saveData(){
+localStorage.setItem("youthHubEvents", JSON.stringify(events));
+localStorage.setItem("youthHubFriends", JSON.stringify(friends));
+localStorage.setItem("youthHubChallenges", JSON.stringify(challenges));
+localStorage.setItem("youthHubNotices", JSON.stringify(notices));
+localStorage.setItem("youthHubCommunityChat", JSON.stringify(communityChat)); // NEW
+}
+function cleanText(text){return String(text).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char]));}
+
+// PAGE ROUTING
+document.addEventListener("DOMContentLoaded", function() {
+  let gsBtn = document.getElementById("gs");
+  if(gsBtn){gsBtn.onclick = function(e){e.preventDefault(); showSkillsPage();}}
+});
+
+function showLanding(){
+  document.getElementById("landing").style.display = "block";
+  document.getElementById("app").innerHTML = "";
+  document.getElementById("app").style.paddingTop = "0";
+  window.scrollTo(0,0);
+}
+
+function showSkillsPage(){
+  document.getElementById("landing").style.display = "none";
+  document.getElementById("app").style.paddingTop = "";
+  document.getElementById("app").innerHTML = `<div class="page"><h1 class="section-title">Select Your Skill</h1><div class="grid-skills"><div class="skill-card" onclick="showSkillDetail('leadership')"><div style="font-size:60px;">👑</div><h3>Leadership</h3><p>Lead teams & make decisions</p></div><div class="skill-card" onclick="showSkillDetail('communication')"><div style="font-size:60px;">💬</div><h3>Communication</h3><p>Speak, listen & connect better</p></div></div><button class="back" onclick="showLanding()">← Back to Home</button></div>`;
+}
+
+function showSkillDetail(skill){
+  currentSkill = skill; let s = skillsData[skill];
+  document.getElementById("app").innerHTML = `<div class="detail"><h1>${s.title}</h1><p style="font-size:18px;">${s.desc}</p><button class="btn" onclick="showClubPage()">Join This Skill</button><button class="btn" style="background:#555;" onclick="showSkillsPage()">← Back</button></div>`;
+}
+
+function showClubPage(){
+  document.getElementById("app").innerHTML = `<div class="page"><h1 class="section-title">Choose Your Path</h1><div class="grid-skills"><div class="skill-card" onclick="showLessonsPage()"><div style="font-size:80px;">📚</div><h2>Learner's Club</h2><p>6 Lessons + Case Studies + Doubts</p></div><div class="skill-card" onclick="alert('Activity Club: Real projects coming soon!')"><div style="font-size:80px;">🏆</div><h2>Activity Club</h2><p>Lead real projects</p></div></div><button class="back" onclick="showSkillDetail(currentSkill)">← Back</button></div>`;
+}
+
+function showLessonsPage(){
+  let lessonButtons = ""; let skillTitle = skillsData[currentSkill].title;
+  if(currentSkill == "leadership"){lessonButtons = `<button class="lesson-btn" onclick="showLesson('l1')">L1: Master Emotional Intelligence</button><button class="lesson-btn" onclick="showLesson('l2')">L2: Strategic Communication</button><button class="lesson-btn" onclick="showLesson('l3')">L3: Decision Making</button><button class="lesson-btn" onclick="showLesson('l4')">L4: Adaptability</button><button class="lesson-btn" onclick="showLesson('l5')">L5: Integrity</button><button class="lesson-btn" onclick="showLesson('l6')">L6: Empower Teams</button>`;}
+  if(currentSkill == "communication"){lessonButtons = `<button class="lesson-btn" onclick="showLesson('cl1')">L1: Verbal & Vocal Delivery</button><button class="lesson-btn" onclick="showLesson('cl2')">L2: Strategic Active Listening</button><button class="lesson-btn" onclick="showLesson('cl3')">L3: Non-Verbal Signals</button><button class="lesson-btn" onclick="showLesson('cl4')">L4: Written Communication</button><button class="lesson-btn" onclick="showLesson('cl5')">L5: Assertiveness & Conflict</button><button class="lesson-btn" onclick="showLesson('cl6')">L6: Adapt to Audiences</button>`;}
+  document.getElementById("app").innerHTML = `<div class="page"><h1 class="section-title">${skillTitle} - Learner's Club</h1>${lessonButtons}<button class="back" onclick="showClubPage()">← Back</button></div>`;
+}
+
+function showLesson(lessonId){
+  currentLesson = lessonId; let l = lessonData[lessonId];
+  document.getElementById("app").innerHTML = `<div class="lesson"><h1>${l.title}</h1><p style="font-size:18px;font-style:italic;">${l.intro}</p>${l.diagram || ''}${l.content}<div class="doubt-box"><h3>❓ Have a Doubt?</h3><textarea id="doubtText" rows="4" placeholder="Type your doubt here..."></textarea><button class="btn" onclick="sendDoubt()">Send Doubt</button></div><button class="back" onclick="showLessonsPage()">← Back to Lessons</button></div>`;
+}
+
+function sendDoubt(){let text = document.getElementById("doubtText").value;if(text.trim() == ""){alert("Please type a doubt first!"); return;}alert("Doubt Sent! ✅\n\nOur mentor will reply within 24 hours.");document.getElementById("doubtText").value = "";}
+
+// COMMUNITY FUNCTIONS
+function displayCommunityChat(){
+const box = document.getElementById("communityChatBox");
+box.innerHTML = "";
+if(communityChat.length === 0){
+box.innerHTML = '<p class="empty">No messages yet. Start the conversation!</p>';
+return;
+}
+communityChat.forEach((msg)=>{
+const msgClass = msg.sender === "You"? "my-msg" : "other-msg";
+box.innerHTML += `<div class="chat-msg ${msgClass}"><b>${cleanText(msg.sender)}:</b> ${cleanText(msg.text)}</div>`;
+});
+box.scrollTop = box.scrollHeight;
+}
+
+function sendCommunityChat(){
+const input = document.getElementById("communityChatInput");
+const text = input.value.trim();
+if(text === "") return;
+communityChat.push({ sender: "You", text: text, time: new Date().toLocaleTimeString() });
+input.value = "";
+saveData();
+displayCommunityChat();
+}
+
+function showCommunity(){
+  document.getElementById("landing").style.display = "none";
+  document.getElementById("app").style.paddingTop = "";
+  document.getElementById("app").innerHTML = `
+  <section class="community-stats">
+    <div class="stat-card"><h2 id="eventCount">0</h2><p>Events</p></div>
+    <div class="stat-card"><h2 id="likeCount">0</h2><p>Total Likes</p></div>
+    <div class="stat-card"><h2 id="savedCount">0</h2><p>Saved Posts</p></div>
+    <div class="stat-card"><h2 id="friendCount">0</h2><p>Friends</p></div>
+  </section>
+  <main class="dashboard">
+    <section class="form-box"><h2>Add New Event</h2><div class="form-row"><input type="text" id="eventName" placeholder="Event name"><input type="text" id="eventDate" placeholder="Date"></div><div class="form-row"><select id="eventCategory"><option value="Tech">Tech</option><option value="Sports">Sports</option><option value="Art">Art</option><option value="Volunteer">Volunteer</option></select><button onclick="addEvent()">Add Event</button></div></section>
+    <section class="form-box"><h2>Post Announcement</h2><textarea id="noticeText" placeholder="Share a useful update..."></textarea><button onclick="addNotice()">Post Update</button></section>
+
+    <section class="form-box wide"> <!-- NEW CHAT SECTION -->
+    <h2>Community Chat</h2>
+    <div id="communityChatBox" class="chat-box"></div>
+    <div class="form-row">
+    <input type="text" id="communityChatInput" placeholder="Send a message to community..." onkeypress="if(event.key==='Enter') sendCommunityChat()">
+    <button onclick="sendCommunityChat()">Send</button>
+    </div>
+    </section>
+
+    <section class="form-box wide"><div class="form-row" style="justify-content:space-between;"><h2>Explore Events</h2><div class="form-row"><input type="text" id="searchBox" placeholder="Search events..." onkeyup="displayEvents()"><select id="filterCategory" onchange="displayEvents()"><option value="All">All Categories</option><option value="Tech">Tech</option><option value="Sports">Sports</option><option value="Art">Art</option><option value="Volunteer">Volunteer</option></select></div></div><div id="events" class="grid"></div></section>
+    <section class="form-box"><div class="form-row" style="justify-content:space-between;"><h2>Connect With Friends</h2><select id="interestFilter" onchange="displayFriends()"><option value="All">All Interests</option><option value="Coding">Coding</option><option value="Design">Design</option><option value="Sports">Sports</option><option value="Volunteering">Volunteering</option></select></div><div id="friends" class="grid"></div></section>
+    <section class="form-box"><h2>Skill Challenges</h2><div id="challenges" class="grid"></div></section>
+    <section class="form-box wide"><h2>Campus Notice Board</h2><div id="notices" class="grid"></div></section>
+    <button class="back" onclick="showLanding()">← Back to Home</button>
+  </main>`;
+  displayEvents(); displayFriends(); displayChallenges(); displayNotices(); displayCommunityChat(); updateStats();
+}
+
+function displayEvents(){const box = document.getElementById("events");const search = document.getElementById("searchBox").value.toLowerCase();const category = document.getElementById("filterCategory").value;const filteredEvents = events.filter(event => {const matchesSearch = event.name.toLowerCase().includes(search);const matchesCategory = category === "All" || event.category === category;return matchesSearch && matchesCategory;});box.innerHTML = "";if(filteredEvents.length === 0){box.innerHTML = '<p class="empty">No events found.</p>';return;}filteredEvents.forEach((event)=>{const realIndex = events.indexOf(event);box.innerHTML += `<div class="event"><h3>${cleanText(event.name)}</h3><p class="muted">${cleanText(event.date)}</p><span class="tag">${cleanText(event.category)}</span><div class="actions"><button onclick="likePost(${realIndex})">${event.liked? "Liked" : "Like"}</button><button class="${event.saved? "saved" : "secondary-btn"}" onclick="savePost(${realIndex})">${event.saved? "Saved" : "Save"}</button></div></div>`;});}
+function addEvent(){const name = document.getElementById("eventName").value.trim();const date = document.getElementById("eventDate").value.trim();const category = document.getElementById("eventCategory").value;if(name === "" || date === ""){alert("Please fill event name and date.");return;}events.unshift({ name:name, date:date, category:category, liked:false, saved:false });document.getElementById("eventName").value = "";document.getElementById("eventDate").value = "";saveData();displayEvents();updateStats();}
+function likePost(index){if(!events[index].liked){events[index].liked = true;totalLikes++;}else{events[index].liked = false;totalLikes--;}saveData();displayEvents();updateStats();}
+function savePost(index){events[index].saved =!events[index].saved;saveData();displayEvents();updateStats();}
+function displayFriends(){const box = document.getElementById("friends");const interest = document.getElementById("interestFilter").value;const filteredFriends = friends.filter(friend => interest === "All" || friend.interest === interest);box.innerHTML = "";filteredFriends.forEach(friend=>{const realIndex = friends.indexOf(friend);box.innerHTML += `<div class="friend"><h3>${cleanText(friend.name)}</h3><p class="muted">${cleanText(friend.bio)}</p><span class="tag green-tag">${cleanText(friend.interest)}</span><div class="actions"><button class="${friend.connected? "connected" : ""}" onclick="connectFriend(${realIndex})">${friend.connected? "Connected" : "Connect"}</button></div></div>`;});}
+function connectFriend(index){friends[index].connected =!friends[index].connected;saveData();displayFriends();updateStats();}
+function displayChallenges(){const box = document.getElementById("challenges");box.innerHTML = "";challenges.forEach((challenge, index)=>{box.innerHTML += `<div class="challenge"><h3>${cleanText(challenge.title)}</h3><p class="muted">${cleanText(challenge.points)} skill points</p><span class="tag orange-tag">${challenge.done? "Completed" : "Pending"}</span><div class="actions"><button onclick="completeChallenge(${index})">${challenge.done? "Undo" : "Complete"}</button></div></div>`;});}
+function completeChallenge(index){challenges[index].done =!challenges[index].done;saveData();displayChallenges();}
+function addNotice(){const text = document.getElementById("noticeText").value.trim();if(text === ""){alert("Please write an announcement.");return;}notices.unshift({ text:text });document.getElementById("noticeText").value = "";saveData();displayNotices();}
+function displayNotices(){const box = document.getElementById("notices");box.innerHTML = "";notices.forEach((notice, index)=>{box.innerHTML += `<div class="notice"><strong>Update ${index + 1}</strong><p class="muted">${cleanText(notice.text)}</p></div>`;});}
+function updateStats(){totalLikes = events.filter(event => event.liked).length;saved = events.filter(event => event.saved).length;connectedFriends = friends.filter(friend => friend.connected).length;document.getElementById("eventCount").innerText = events.length;document.getElementById("likeCount").innerText = totalLikes;document.getElementById("savedCount").innerText = saved;document.getElementById("friendCount").innerText = connectedFriends;}
+
+</script>
+</body>
+</html>

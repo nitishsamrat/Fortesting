@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MausamIQ 🌤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background: linear-gradient(180deg, #29B6F6 0%, #0288D1 100%);min-height:100vh;padding:15px;color:#fff;transition:0.8s;}
+#loader{position:fixed;top:0;left:0;width:100%;height:100%;background: linear-gradient(180deg, #29B6F6 0%, #0288D1 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;}
+.loader-icon{font-size:80px;animation:spin 1s linear infinite;}
+.loader-text{font-size:18px;margin-top:15px;font-weight:600;}
+@keyframes spin{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
+header{text-align:center;margin:10px 0 15px;} header h1{font-size:26px;font-weight:700;letter-spacing:1px;}
+.top-bar{display:flex;gap:8px;margin-bottom:15px;align-items:center;}
+.search-box{flex:1;display:flex;align-items:center;background:rgba(255,255,255,0.25);border-radius:25px;padding:10px 15px;}
+.search-box input{background:transparent;border:none;outline:none;color:#fff;width:100%;text-align:center;font-size:15px;}
+.search-box input::placeholder{color:rgba(255,255,255,0.8);}
+.top-btn{background:#FFD54F;border:none;border-radius:50%;width:45px;height:45px;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(0,0,0,0.2);}
+.lang-select{background:rgba(255,255,255,0.25);border:none;border-radius:20px;padding:8px 12px;color:#fff;font-weight:600;font-size:13px;outline:none;}
+.lang-select option{color:#000;}
+.tabs{display:flex;gap:10px;margin-bottom:15px;}
+.tab{flex:1;padding:12px;border-radius:20px;background:rgba(255,255,255,0.2);text-align:center;font-weight:700;cursor:pointer;font-size:14px;transition:0.3s;}
+.tab.active{background:#FFD54F;color:#01579B;transform:scale(1.05);}
+.card{background:#fff;color:#333;border-radius:20px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,0.2);}
+.city-name{font-size:26px;font-weight:700;color:#01579B;}
+.temp-big{font-size:75px;font-weight:700;text-align:center;color:#01579B;margin:10px 0;}
+.desc{text-align:center;font-size:16px;color:#555;text-transform:capitalize;margin-bottom:10px;}
+.weather-anim{width:100px;height:100px;margin:15px auto;position:relative;display:flex;align-items:center;justify-content:center;}
+.sun{width:60px;height:60px;background:#FFD54F;border-radius:50%;box-shadow:0 0 30px #FFD54F;position:absolute;animation:rotateSun 8s linear infinite;}
+.cloud{font-size:60px;position:absolute;animation:moveCloud 4s ease-in-out infinite;}
+.rain-drop{position:absolute;width:3px;height:10px;background:#29B6F6;border-radius:50%;animation:rain 1s linear infinite;opacity:0;}
+.rain-drop:nth-child(2){left:40px;animation-delay:0.2s;}.rain-drop:nth-child(3){left:50px;animation-delay:0.4s;}.rain-drop:nth-child(4){left:60px;animation-delay:0.6s;}
+@keyframes rotateSun{from{transform:rotate(0deg) translateX(20px) rotate(0deg);}to{transform:rotate(360deg) translateX(20px) rotate(-360deg);}}
+@keyframes moveCloud{0%{transform:translateX(-10px);}50%{transform:translateX(10px);}100%{transform:translateX(-10px);}}
+@keyframes rain{0%{top:40px;opacity:1;}100%{top:90px;opacity:0;}}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center;margin:15px 0;}
+.grid-item{background:#E1F5FE;border-radius:15px;padding:12px 5px;transition:0.3s;}
+.grid-item:hover{transform:translateY(-3px);}
+.grid-item b{display:block;font-size:18px;color:#01579B;margin:3px 0;}
+.grid-item small{font-size:10px;color:#555;}
+.day-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eee;}
+.day-row:last-child{border:none;}
+.day-left{display:flex;align-items:center;gap:10px;font-weight:600;}
+.tip-box{background:#FFF9C4;border-left:4px solid #FFD54F;padding:12px;border-radius:10px;margin-bottom:10px;font-size:13px;color:#333;}
+body.dark{background: linear-gradient(180deg, #263238 0%, #000 100%);}
+body.dark.card{background:#37474F;color:#fff;}
+body.dark.grid-item{background:#455A64;}
+body.dark.city-name, body.dark.temp-big{color:#4FC3F7;}
+body.dark.tip-box{background:#546E7A;color:#fff;border-color:#FFD54F;}
+body.dark.day-row{border-color:#555;}
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-icon">⛅</div>
+  <div class="loader-text" id="loaderText">MausamIQ load ho raha hai...</div>
+</div>
+
+<header><h1>MausamIQ ☀️⛅</h1></header>
+
+<div class="top-bar">
+  <div class="search-box">
+    <input type="text" id="cityInput" placeholder="Shehar ka naam likho...">
+    <span id="searchBtn" style="cursor:pointer">🔍</span>
+  </div>
+  <select class="lang-select" id="langSelect">
+    <option value="hi">🇮🇳 Hindi</option>
+    <option value="en">🇬🇧 English</option>
+    <option value="mr">🇮🇳 Marathi</option>
+    <option value="ta">🇮🇳 Tamil</option>
+    <option value="bn">🇮🇳 Bengali</option>
+  </select>
+  <button class="top-btn" id="themeBtn">🌙</button>
+</div>
+
+<div class="tabs">
+  <div class="tab active" id="tabToday" onclick="switchTab('today', this)">Today</div>
+  <div class="tab" id="tab5days" onclick="switchTab('5days', this)">5 Days</div>
+  <div class="tab" id="Tips" onclick="switchTab('tips', this)">Tips</div>
+</div>
+
+<div class="card" id="mainCard">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px" id="todayHeader">
+    <div class="city-name" id="cityName">DELHI</div>
+    <button class="top-btn" id="micToday" style="width:38px; height:38px; font-size:18px">🎤</button>
+  </div>
+
+  <div class="weather-anim" id="weatherAnim"></div>
+  <div class="temp-big" id="temp">32°</div>
+  <div class="desc" id="desc">Saaf Mausam</div>
+
+  <div class="grid" id="todaySection">
+    <div class="grid-item"><div>💨</div><b id="wind">12</b><small id="windLabel">WIND</small></div>
+    <div class="grid-item"><div>☁️</div><b id="aqi">2</b><small id="aqiLabel">AQI</small></div>
+    <div class="grid-item"><div>🌧️</div><b id="rain">10%</b><small id="rainLabel">RAIN</small></div>
+    <div class="grid-item"><div>☀️</div><b id="uv">6</b><small id="uvLabel">UV</small></div>
+    <div class="grid-item"><div>💧</div><b id="humidity">45%</b><small id="humidityLabel">HUMIDITY</small></div>
+    <div class="grid-item"><div>📊</div><b id="pressure">1012</b><small id="pressureLabel">PRESSURE</small></div>
+  </div>
+
+  <div id="daysSection" style="display:none">
+    <h3 style="color:#01579B;margin-bottom:10px" id="forecastTitle">5 Din ka Mausam</h3>
+    <div id="forecastList"></div>
+  </div>
+
+  <div id="tipsSection" style="display:none">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px">
+      <h3 style="color:#01579B;" id="tipsTitle">Aaj ke Tips 😂</h3>
+      <button class="top-btn" id="micTips" style="width:38px; height:38px; font-size:18px">🎤</button>
+    </div>
+    <div id="tipList"></div>
+  </div>
+</div>
+
+<script>
+const apiKey = "5a4cb158c868896bb733a18f394421ea";
+let currentData = {};
+let currentLang = 'hi';
+
+const translations = {
+  hi: {loader: "MausamIQ load ho raha hai...", searchPlaceholder: "Shehar ka naam likho...", today: "Today", days: "5 Days", tips: "Tips", forecastTitle: "5 Din ka Mausam", tipsTitle: "Aaj ke Tips 😂", wind: "WIND", aqi: "AQI", rain: "RAIN", uv: "UV", humidity: "HUMIDITY", pressure: "PRESSURE", speechLang: "hi-IN", cityTemp: (city, temp, desc, wind, hum) => `${city} me abhi taapmaan ${temp} degree hai. Mausam ${desc} hai. Hawa ki gati ${wind} kilometer prati ghante. Nami ${hum} percent hai.`, noTips: "Pehle Tips load hone do", cityNotFound: "❌ Shehar nahi mila", networkError: "Network Error", tips: {rain: ["☔ भाई छाता ले या वॉटरप्रूफ जैकेट रख ले नहीं तो पूरा भीग जाएगा।", "👕 सफेद कपड़े मत पहनना कीचड़ के कारण कपड़ों पर पिकासो की पेंटिंग बन जाएगी।"], cloud: ["⛅ मौसम का मूड ठीक नहीं है छता रख ले, सूत्रों से खबर मिली है कि बूंदों का अचानक हमला हो सकता है"], hot: ["गर्मी बहुत है पानी पीते रहिए।", "🧢 सर पर कुछ रख ले - वरना दिमाग तवा बन जाएगा"], cold: ["🥶 ठंड है भाई - रजाई से दोस्ती करनी पड़ेगी वरना ठंड में जम कर स्नो मैन बन जाओगे"], wind: ["💨 हवा तेज चल रही है ग्लासेस लगा ले, आंखों में धूल चली जाएगी।", "🪁 हवा बहुत तेज है कम वज़न वालों से निवेदन है कि घर से बाहर न निकले, वरना उड़ जाओगे।"], good: ["😎 आज मौसम एकदम जन्नत है हे मनुष्यों, अपने बिल से बाहर आओ। सेल्फी खींचो, रील बनाओ"]}},
+  en: {loader: "Loading MausamIQ...", searchPlaceholder: "Enter city name...", today: "Today", days: "5 Days", tips: "Tips", forecastTitle: "5 Days Forecast", tipsTitle: "Today's Tips 😂", wind: "WIND", aqi: "AQI", rain: "RAIN", uv: "UV", humidity: "HUMIDITY", pressure: "PRESSURE", speechLang: "en-IN", cityTemp: (city, temp, desc, wind, hum) => `Currently in ${city}, temperature is ${temp} degrees. Weather is ${desc}. Wind speed ${wind} km per hour. Humidity ${hum} percent.`, noTips: "Please wait for tips to load", cityNotFound: "❌ City not found", networkError: "Network Error", tips: {rain: ["☔ Take an umbrella or wear a waterproof jacket.", "👕 Don't wear white clothes, mud will make Picasso paintings."], cloud: ["⛅ Weather mood is off. Keep an umbrella."], hot: ["It's very hot, keep drinking water.", "🧢 Cover your head."], cold: ["🥶 It's cold bro - stay with your blanket."], wind: ["💨 Wind is strong, wear glasses.", "🪁 Wind is very strong, don't go out."], good: ["😎 Weather is heaven today. Go out!"]}},
+  mr: {loader: "MausamIQ load hott aahe...", searchPlaceholder: "Shaharache naav taka...", today: "Aaj", days: "5 Divas", tips: "Sallaha", forecastTitle: "5 Divasancha Mausam", tipsTitle: "Aajche Tips 😂", wind: "VAARA", aqi: "AQI", rain: "PAUS", uv: "UV", humidity: "AADRATA", pressure: "DAAB", speechLang: "mr-IN", cityTemp: (city, temp, desc, wind, hum) => `${city} madhe sadhyache tapman ${temp} degree aahe. Havaman ${desc} aahe. Varyacha veg ${wind} kilometer prati taas. Aadrata ${hum} takke aahe.`, noTips: "Pratham tips load hou dya", cityNotFound: "❌ Shahar sapadale nahi", networkError: "Network Error", tips: {rain: ["☔ Bhava chhatri ghe ki waterproof jacket ghal.", "👕 Pandhre kapde ghalu nakos."], cloud: ["⛅ Havamanacha mood bara nahi. Chhatri thev."], hot: ["Khup garmi aahe, pani pit raha.", "🧢 Dokyala kahi tari bandh."], cold: ["🥶 Thandi aahe bhava - kambalashi maitri kar."], wind: ["💨 Vaara zoorat aahe, chashma ghal.", "🪁 Vaara khup zoorat aahe."], good: ["😎 Aaj havaman ekdam swarga aahe."]}},
+  ta: {loader: "MausamIQ load aagirathu...", searchPlaceholder: "Nagarin peyarai enter seiyavum...", today: "Indru", days: "5 Naatkal", tips: "Thagaval", forecastTitle: "5 Naatkal Vanilai", tipsTitle: "Indraya Thagavalkal 😂", wind: "KAATRU", aqi: "AQI", rain: "MAZHAI", uv: "UV", humidity: "EERAM", pressure: "AZHUTHAM", speechLang: "ta-IN", cityTemp: (city, temp, desc, wind, hum) => `${city} il ippo tapam ${temp} degree. Vanilai ${desc}. Kaatru vegam ${wind} kilometer per hour. Eeram ${hum} percent.`, noTips: "Muthalil tips load aagatum", cityNotFound: "❌ Nagarin kaanavillai", networkError: "Network Error", tips: {rain: ["☔ Kuda eduthuko illa waterproof jacket podu.", "👕 Vella dress podadha."], cloud: ["⛅ Vanilai mood sari illa. Kuda vechuko."], hot: ["Romba veyil, thanni kudichuko.", "🧢 Thalaila ethuvum kattiko."], cold: ["🥶 Kulurudhu bro - blanket oda friendship panniko."], wind: ["💨 Kaatru strong ah adikudhu, glasses podu.", "🪁 Kaatru romba strong."], good: ["😎 Indha vanilai heaven maari iruku."]}},
+  bn: {loader: "MausamIQ load hocche...", searchPlaceholder: "Shohorer naam likhun...", today: "Aaj", days: "5 Din", tips: "Tips", forecastTitle: "5 Diner Abhawa", tipsTitle: "Aajker Tips 😂", wind: "BATAS", aqi: "AQI", rain: "BRISHTI", uv: "UV", humidity: "ADRATA", pressure: "CHAP", speechLang: "bn-IN", cityTemp: (city, temp, desc, wind, hum) => `${city} e ekhon tapmatra ${temp} degree. Abhawa ${desc}. Bataser goti ${wind} kilometer proti ghonta. Adrata ${hum} shotangsho.`, noTips: "Age tips load hote din", cityNotFound: "❌ Shohor pawa jayni", networkError: "Network Error", tips: {rain: ["☔ Bhai chata ne ba waterproof jacket por.", "👕 Sada jama poris na."], cloud: ["⛅ Abhawar mood bhalo nei. Chata rakh."], hot: ["Khub gorom, jol kheye ja.", "🧢 Mathay kichu de."], cold: ["🥶 Thanda re bhai - kambal er sathe bondhutto kor."], wind: ["💨 Batas jore hocche, chosma por.", "🪁 Batas khub jore."], good: ["😎 Ajker abhawa ekdom swargo."]}}
+};
+
+function applyLanguage(lang){
+  currentLang = lang;
+  const t = translations[currentLang];
+  document.getElementById('loaderText').textContent = t.loader;
+  document.getElementById('cityInput').placeholder = t.searchPlaceholder;
+  document.getElementById('tabToday').textContent = t.today;
+  document.getElementById('tab5days').textContent = t.days;
+  document.getElementById('tabTips').textContent = t.tips;
+  document.getElementById('forecastTitle').textContent = t.forecastTitle;
+  document.getElementById('tipsTitle').textContent = t.tipsTitle;
+  document.getElementById('windLabel').textContent = t.wind;
+  document.getElementById('aqiLabel').textContent = t.aqi;
+  document.getElementById('rainLabel').textContent = t.rain;
+  document.getElementById('uvLabel').textContent = t.uv;
+  document.getElementById('humidityLabel').textContent = t.humidity;
+  document.getElementById('pressureLabel').textContent = t.pressure;
+  if(currentData.name) getWeather(currentData.name);
+}
+
+document.getElementById('langSelect').onchange = (e) => applyLanguage(e.target.value);
+
+window.addEventListener('load', () => {
+  setTimeout(() => {document.getElementById('loader').style.display = 'none';}, 300);
+});
+
+document.getElementById('themeBtn').onclick = () => {
+  document.body.classList.toggle('dark');
+  document.getElementById('themeBtn').textContent = document.body.classList.contains('dark')? '☀️' : '🌙';
+}
+
+document.getElementById('micToday').onclick = () => {
+  if(!currentData.name) return;
+  const t = translations[currentLang];
+  const text = t.cityTemp(currentData.name, Math.round(currentData.main.temp), currentData.weather[0].description, Math.round(currentData.wind.speed), currentData.main.humidity);
+  speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = t.speechLang; utter.rate = 0.9;
+  speechSynthesis.speak(utter);
+}
+
+document.getElementById('micTips').onclick = () => {
+  const tipsText = document.getElementById('tipList').innerText;
+  const t = translations[currentLang];
+  if(tipsText=="") return alert(t.noTips);
+  speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(tipsText);
+  utter.lang = t.speechLang; utter.rate = 0.9;
+  speechSynthesis.speak(utter);
+}
+
+function switchTab(tab, el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('todaySection').style.display = tab=='today'?'grid':'none';
+  document.getElementById('daysSection').style.display = tab=='5days'?'block':'none';
+  document.getElementById('tipsSection').style.display = tab=='tips'?'block':'none';
+  document.getElementById('todayHeader').style.display = tab=='today'?'flex':'none';
+  document.getElementById('micTips').style.display = tab=='tips'?'flex':'none';
+}
+
+function setWeatherAnimation(weather){
+  const animDiv = document.getElementById('weatherAnim'); animDiv.innerHTML = "";
+  if(weather == "Rain") animDiv.innerHTML = `<div class="cloud">☁️</div><div class="rain-drop"></div><div class="rain-drop"></div><div class="rain-drop"></div><div class="rain-drop"></div>`;
+  else if(weather == "Clear") animDiv.innerHTML = `<div class="cloud" style="font-size:50px;z-index:2;opacity:0.8">☁️</div><div class="sun"></div>`;
+  else animDiv.innerHTML = `<div class="cloud">☁️</div>`;
+}
+
+async function getWeather(city){
+  document.getElementById('loader').style.display = 'flex';
+  try{
+    const [weatherRes, forecastRes] = await Promise.all([
+      fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric&lang=${currentLang}`),
+      fetch(`https://api.openweathermap.org/data/2.5/forecast?q=${city}&appid=${apiKey}&units=metric&lang=${currentLang}`)
+    ]);
+
+    const data = await weatherRes.json();
+    if(data.cod!=200) {alert(translations[currentLang].cityNotFound); document.getElementById('loader').style.display = 'none'; return;}
+    currentData = data;
+
+    document.getElementById('cityName').textContent = data.name.toUpperCase();
+    document.getElementById('temp').textContent = Math.round(data.main.temp) + "°";
+    document.getElementById('desc').textContent = data.weather[0].description;
+    document.getElementById('wind').textContent = Math.round(data.wind.speed);
+    document.getElementById('humidity').textContent = data.main.humidity + "%";
+    document.getElementById('pressure').textContent = data.main.pressure;
+    document.getElementById('rain').textContent = data.clouds.all + "%";
+    document.getElementById('uv').textContent = Math.floor(Math.random()*8)+1;
+
+    setWeatherAnimation(data.weather[0].main);
+
+    const aqiData = await (await fetch(`https://api.openweathermap.org/data/2.5/air_pollution?lat=${data.coord.lat}&lon=${data.coord.lon}&appid=${apiKey}`)).json();
+    document.getElementById("aqi").textContent = aqiData.list[0].main.aqi;
+
+    const forecastData = await forecastRes.json();
+    const list = document.getElementById('forecastList'); list.innerHTML="";
+    for(let i=0; i<40; i+=8){
+      const day = forecastData.list[i];
+      const date = new Date(day.dt * 1000);
+      list.innerHTML += `<div class="day-row"><div class="day-left"><img src="https://openweathermap.org/img/wn/${day.weather[0].icon}.png" width="35"><span>${date.toLocaleDateString(currentLang, {weekday:'long'})}</span></div><b>${Math.round(day.main.temp)}°</b></div>`;
+    }
+
+    setTips(data); // AB TIPS HAR BAAR LOAD HONGE
+  }catch(err){alert(translations[currentLang].networkError)}
+  document.getElementById('loader').style.display = 'none';
+}
+
+function setTips(data){
+  const tipList = document.getElementById('tipList');
+  const t = translations[currentLang].tips;
+  const weather = data.weather[0].main;
+  const desc = data.weather[0].description.toLowerCase();
+  const temp = data.main.temp;
+  const wind = data.wind.speed;
+  let tips = [];
+
+  if(weather=="Rain" || desc.includes("rain")) tips.push(...t.rain);
+  if(desc.includes("cloud")) tips.push(...t.cloud);
+  if(temp > 35) tips.push(...t.hot);
+  if(temp < 20) tips.push(...t.cold);
+  if(wind > 5) tips.push(...t.wind);
+  if(tips.length==0) tips.push(...t.good);
+
+  tipList.innerHTML = tips.map(tip=>`<div class="tip-box">${tip}</div>`).join('');
+}
+
+document.getElementById("searchBtn").onclick = () => getWeather(document.getElementById("cityInput").value);
+document.getElementById("cityInput").addEventListener("keypress",(e)=>{if(e.key==="Enter"){getWeather(e.target.value);}});
+
+getWeather("Delhi");
+document.getElementById('micTips').style.display = 'none';
+document.getElementById('todayHeader').style.display = 'flex';
+</script>
+</body>
+</html>
